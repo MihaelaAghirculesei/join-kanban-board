@@ -34,6 +34,18 @@ updates:
     directory: /firestore-tests
     schedule:
       interval: monthly
+    groups:
+      # rules-unit-testing has a peer dependency on the firebase major, so both must move together
+      firebase:
+        patterns:
+          - "firebase"
+          - "@firebase/*"
+    ignore:
+      # rules-unit-testing 6 (firebase 13) needs Node >= 24.12, .node-version is still 22 – remove after the Node upgrade
+      - dependency-name: "firebase"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@firebase/rules-unit-testing"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
